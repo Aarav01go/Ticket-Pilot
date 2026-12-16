@@ -1,0 +1,7 @@
+.env
+gg
+.graftcode/
+gg.log
+__pycache__/
+*.egg-info/
+build/
