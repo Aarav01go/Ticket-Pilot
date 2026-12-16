@@ -63,21 +63,29 @@ class TicketService:
         return _json(ticket)
 
     @staticmethod
+    def list_all_tickets() -> str:
+        """List every ticket as a JSON array, most urgent first. Use this when no filters are needed."""
+        return TicketService.list_tickets()
+
+    @staticmethod
     def list_tickets(
         status: Optional[str] = None,
         priority: Optional[str] = None,
         assignee: Optional[str] = None,
     ) -> str:
-        """List tickets as a JSON array, most urgent first. Optional filters: status, priority, assignee."""
+        """List tickets matching optional filters as a JSON array, most urgent first. Use only when filtering. Pass an empty string for any filter you do not need."""
         results = list(_tickets.values())
-        if status:
-            results = [t for t in results if t["status"] == status.lower()]
-        if priority:
-            results = [t for t in results if t["priority"] == priority.lower()]
-        if assignee:
+        status_clean = (status or "").strip().lower()
+        priority_clean = (priority or "").strip().lower()
+        assignee_clean = (assignee or "").strip().lower()
+        if status_clean:
+            results = [t for t in results if t["status"] == status_clean]
+        if priority_clean:
+            results = [t for t in results if t["priority"] == priority_clean]
+        if assignee_clean:
             results = [
                 t for t in results
-                if (t["assignee"] or "").lower() == assignee.lower()
+                if (t["assignee"] or "").lower() == assignee_clean
             ]
         results.sort(key=lambda t: (PRIORITY_RANK[t["priority"]], t["id"]))
         return _json(results)
