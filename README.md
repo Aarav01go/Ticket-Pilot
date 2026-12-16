@@ -36,24 +36,29 @@ There is no Flask or FastAPI, no HTTP routes, no custom MCP server code, and no 
 
 ## Setup
 
-1. Sign up at [portal.graftcode.com](https://portal.graftcode.com), create a project, and generate a project key.
-2. Copy `.env.example` to `.env` and add your key to `GC_PROJECT_KEY`:
+1. Clone the repository and enter the project directory:
+   ```bash
+   git clone https://github.com/Aarav01go/Ticket-Pilot.git
+   cd Ticket-Pilot
+   ```
+2. Sign up at [portal.graftcode.com](https://portal.graftcode.com), create a project, and generate a project key.
+3. Copy `.env.example` to `.env` and add your key to `GC_PROJECT_KEY`:
    ```bash
    cp .env.example .env
    ```
-3. Install Graftcode Gateway (`gg`) in this directory:
+4. Install Graftcode Gateway (`gg`) in this directory:
    ```bash
    curl -fsSL https://grft.dev/get | sh
    ```
    Choose **option 2** when prompted.
-4. Install Python development headers:
+5. Install Python development headers (and ensure Python 3.13 is installed):
    - Fedora / RHEL: `sudo dnf install python3-devel`
    - Debian / Ubuntu: `sudo apt-get install libpython3-dev`
-5. Start the gateway (automatically sets up `~/py313` for Python 3.13, stops any old instance, runs on ports `8080` and `8081` with `--GV`, and logs to `gg.log`):
+6. Start the gateway (automatically sets up `~/py313` for Python 3.13, stops any old instance, runs on ports `8080` and `8081` with `--GV`, and logs to `gg.log`):
    ```bash
    ./start.sh
    ```
-6. Open Graftcode Vision at `http://localhost:8080`.
+7. Open Graftcode Vision at `http://localhost:8080`.
 
 ## Connect your agent
 
